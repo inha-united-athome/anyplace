@@ -1,0 +1,48 @@
+# Python
+__pycache__/
+*.py[cod]
+*.so
+*.egg-info/
+.eggs/
+dist/
+build/
+
+# Virtual environment
+anyplace/
+anyplace_env/
+venv/
+.venv/
+
+# Model weights and checkpoints
+*.pth
+*.ckpt
+*.pt
+anyplace_checkpoints/
+anyplace_downloads/
+sam_weights/
+
+# Data files
+*.npy
+*.npz
+
+# Test outputs
+test_viz_output/
+viz_output/
+
+# IDE
+.vscode/
+.idea/
+
+# Misc
+*.log
+*.txt
+!requirements.txt
+!base_requirements.txt
+
+# Large/unnecessary files
+anyplace_official/
+inference_nlc_*.png
+inference_result_*.png
+inference_*_pipeline.png
+comparison_*.png
+Pipeline*.png
