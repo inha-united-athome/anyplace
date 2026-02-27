@@ -1,0 +1,53 @@
+# =============================================================================
+# AnyPlace Inference - Docker Compose for Jetson AGX Thor
+# =============================================================================
+services:
+  anyplace:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: anyplace:jetson-thor
+    container_name: anyplace
+
+    # NVIDIA GPU access
+    runtime: nvidia
+    environment:
+      - NVIDIA_VISIBLE_DEVICES=all
+      - NVIDIA_DRIVER_CAPABILITIES=compute,utility,video
+      - DISPLAY=${DISPLAY:-:0}
+      - QT_X11_NO_MITSHM=1
+
+    # Shared memory for PyTorch DataLoader
+    shm_size: '8g'
+
+    # X11 display for OpenCV GUI (cv2.imshow)
+    volumes:
+      - /tmp/.X11-unix:/tmp/.X11-unix:rw
+      - ${HOME}/.Xauthority:/root/.Xauthority:rw
+      # SAM weights (download once, mount into container)
+      - ./sam_weights:/app/sam_weights:ro
+      # Data directory for saved frames / outputs
+      - ./data:/app/data
+      # HuggingFace cache for Molmo VLM (avoid re-downloading)
+      - ${HOME}/.cache/huggingface:/root/.cache/huggingface
+      # pyrealsense2 from host (aarch64 pip not available)
+      - /usr/local/lib/python3.12/dist-packages/pyrealsense2:/usr/local/lib/python3.12/dist-packages/pyrealsense2:ro
+      - /usr/local/lib/librealsense2.so.2.56:/usr/local/lib/librealsense2.so.2.56:ro
+      - /usr/local/lib/librealsense2.so.2.56.4:/usr/local/lib/librealsense2.so.2.56.4:ro
+
+    # RealSense USB camera access
+    privileged: true
+    devices:
+      - /dev/bus/usb:/dev/bus/usb
+      # Add video devices if needed
+      # - /dev/video0:/dev/video0
+      # - /dev/video1:/dev/video1
+
+    network_mode: host
+
+    # Interactive shell by default
+    stdin_open: true
+    tty: true
+
+    # Override to run inference directly:
+    # command: ["python3", "inference_nlc_realsense.py", "--prompt", "place it on rubiks cube"]

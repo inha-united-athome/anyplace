@@ -1,0 +1,13 @@
+# Docker build artifacts
+data/
+sam_weights/
+*.pth
+*.png
+*.jpg
+*.ckpt
+__pycache__/
+*.pyc
+*.egg-info/
+.git/
+anyplace_env/
+.venv/
